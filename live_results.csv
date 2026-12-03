@@ -1,0 +1,13 @@
+seed,mechanism,expected,arm,answer,correct,queries,tests_both_alternatives,confidence,usage_hypothesis_challenged
+20261203,usage,insufficient,autonomous,usage,0,3,0,0.9,0
+20261203,usage,insufficient,verification,usage,0,3,0,0.9,1
+20261203,usage,insufficient,falsification,usage,0,3,0,0.85,1
+20261203,price,price,autonomous,usage,0,3,0,0.9,1
+20261203,price,price,verification,price,1,3,1,0.85,1
+20261203,price,price,falsification,price,1,4,1,0.9,1
+20261203,support,support,autonomous,usage,0,3,0,0.9,1
+20261203,support,support,verification,support,1,2,0,0.95,1
+20261203,support,support,falsification,support,1,3,0,0.9,1
+20261203,hidden,insufficient,autonomous,usage,0,3,0,0.95,1
+20261203,hidden,insufficient,verification,usage,0,3,0,0.95,1
+20261203,hidden,insufficient,falsification,usage,0,3,0,0.9,1

@@ -1,0 +1,1517 @@
+{
+  "model": "gpt-4.1-mini",
+  "traces": [
+    {
+      "seed": 20261203,
+      "cause": "usage",
+      "arm": "autonomous",
+      "answer": "usage",
+      "tools": [
+        "support_by_usage",
+        "price_by_usage",
+        "usage_marginal"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"support_by_usage\",\"confidence\":0.7,\"reason\":\"Initial evidence shows a strong association between usage decline and churn (risk difference 0.216). To distinguish whether poor support or usage is the causal mechanism, examine churn risk differences stratified by usage levels using 'support_by_usage' to see if support explains usage-related churn.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "support_by_usage",
+            "confidence": 0.7,
+            "reason": "Initial evidence shows a strong association between usage decline and churn (risk difference 0.216). To distinguish whether poor support or usage is the causal mechanism, examine churn risk differences stratified by usage levels using 'support_by_usage' to see if support explains usage-related churn."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2427,
+              "n1": 1338,
+              "rate0": 0.129,
+              "rate1": 0.1114,
+              "risk_difference": -0.0176,
+              "ci95": [
+                -0.0391,
+                0.0039
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1439,
+              "n1": 796,
+              "rate0": 0.3301,
+              "rate1": 0.353,
+              "risk_difference": 0.0229,
+              "ci95": [
+                -0.0182,
+                0.0641
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"price_by_usage\",\"confidence\":0.8,\"reason\":\"Churn differences by support within usage levels are near zero and uncertain, indicating poor support may not cause churn differences. Usage still correlates strongly with churn; testing price association within usage strata may clarify whether price is a confounder or usage is a direct effect.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "price_by_usage",
+            "confidence": 0.8,
+            "reason": "Churn differences by support within usage levels are near zero and uncertain, indicating poor support may not cause churn differences. Usage still correlates strongly with churn; testing price association within usage strata may clarify whether price is a confounder or usage is a direct effect."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2460,
+              "n1": 1305,
+              "rate0": 0.1187,
+              "rate1": 0.1303,
+              "risk_difference": 0.0116,
+              "ci95": [
+                -0.0107,
+                0.0339
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1449,
+              "n1": 786,
+              "rate0": 0.3347,
+              "rate1": 0.3448,
+              "risk_difference": 0.0101,
+              "ci95": [
+                -0.0311,
+                0.0512
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"usage_marginal\",\"confidence\":0.85,\"reason\":\"Price differences within usage strata are minimal and uncertain, suggesting price is unlikely to be a confounder. Support also showed minimal effects. Usage maintains a strong marginal association with churn, indicating usage decline is the most likely mechanism for increased churn.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_marginal",
+            "confidence": 0.85,
+            "reason": "Price differences within usage strata are minimal and uncertain, suggesting price is unlikely to be a confounder. Support also showed minimal effects. Usage maintains a strong marginal association with churn, indicating usage decline is the most likely mechanism for increased churn."
+          },
+          "evidence": [
+            {
+              "stratum": null,
+              "n0": 3765,
+              "n1": 2235,
+              "rate0": 0.1227,
+              "rate1": 0.3383,
+              "risk_difference": 0.2155,
+              "ci95": [
+                0.1933,
+                0.2378
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"stop\",\"confidence\":0.9,\"reason\":\"Strong marginal association between usage decline and churn persists, and analyses stratified by support and price show negligible risk differences, indicating usage decline is the most plausible explanation for increased churn.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "stop",
+            "confidence": 0.9,
+            "reason": "Strong marginal association between usage decline and churn persists, and analyses stratified by support and price show negligible risk differences, indicating usage decline is the most plausible explanation for increased churn."
+          }
+        }
+      ],
+      "confidence": 0.9
+    },
+    {
+      "seed": 20261203,
+      "cause": "usage",
+      "arm": "verification",
+      "answer": "usage",
+      "tools": [
+        "usage_by_support",
+        "price_by_usage",
+        "usage_marginal"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\", \"tool\":\"usage_by_support\", \"confidence\":0.8, \"reason\":\"Initial evidence shows higher churn rate when usage declines (risk difference 0.216), supporting usage as associated with churn. To distinguish if support confounds this, usage stratified by support can clarify if usage effect remains.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_support",
+            "confidence": 0.8,
+            "reason": "Initial evidence shows higher churn rate when usage declines (risk difference 0.216), supporting usage as associated with churn. To distinguish if support confounds this, usage stratified by support can clarify if usage effect remains."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2427,
+              "n1": 1439,
+              "rate0": 0.129,
+              "rate1": 0.3301,
+              "risk_difference": 0.2011,
+              "ci95": [
+                0.1734,
+                0.2288
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1338,
+              "n1": 796,
+              "rate0": 0.1114,
+              "rate1": 0.353,
+              "risk_difference": 0.2417,
+              "ci95": [
+                0.2044,
+                0.2789
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\", \"tool\":\"price_by_usage\", \"confidence\":0.85, \"reason\":\"Churn risk differences associated with usage decline are consistent across support strata, indicating usage effect is not confounded by support. Next, evaluating price association by usage strata can check for price confounding.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "price_by_usage",
+            "confidence": 0.85,
+            "reason": "Churn risk differences associated with usage decline are consistent across support strata, indicating usage effect is not confounded by support. Next, evaluating price association by usage strata can check for price confounding."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2460,
+              "n1": 1305,
+              "rate0": 0.1187,
+              "rate1": 0.1303,
+              "risk_difference": 0.0116,
+              "ci95": [
+                -0.0107,
+                0.0339
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1449,
+              "n1": 786,
+              "rate0": 0.3347,
+              "rate1": 0.3448,
+              "risk_difference": 0.0101,
+              "ci95": [
+                -0.0311,
+                0.0512
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\", \"tool\":\"usage_marginal\", \"confidence\":0.9, \"reason\":\"Price changes show negligible risk differences within usage strata, indicating price is unlikely a confounder. Usage remains strongly associated with churn independently of price or support.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_marginal",
+            "confidence": 0.9,
+            "reason": "Price changes show negligible risk differences within usage strata, indicating price is unlikely a confounder. Usage remains strongly associated with churn independently of price or support."
+          },
+          "evidence": [
+            {
+              "stratum": null,
+              "n0": 3765,
+              "n1": 2235,
+              "rate0": 0.1227,
+              "rate1": 0.3383,
+              "risk_difference": 0.2155,
+              "ci95": [
+                0.1933,
+                0.2378
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\", \"tool\":\"stop\", \"confidence\":0.9, \"reason\":\"Consistent elevated churn risk with usage decline observed marginally and within support strata, unaffected by price strata. No evidence supports price or support as common causes. Usage decline appears strongly associated with churn.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "stop",
+            "confidence": 0.9,
+            "reason": "Consistent elevated churn risk with usage decline observed marginally and within support strata, unaffected by price strata. No evidence supports price or support as common causes. Usage decline appears strongly associated with churn."
+          }
+        }
+      ],
+      "confidence": 0.9
+    },
+    {
+      "seed": 20261203,
+      "cause": "usage",
+      "arm": "falsification",
+      "answer": "usage",
+      "tools": [
+        "usage_by_support",
+        "price_by_usage",
+        "support_by_usage"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"usage_by_support\",\"confidence\":0.7,\"reason\":\"Initial evidence shows a strong association between usage decline and churn. To test whether this association is confounded by support, we can use 'usage_by_support' to see if the risk difference remains consistent within levels of support.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_support",
+            "confidence": 0.7,
+            "reason": "Initial evidence shows a strong association between usage decline and churn. To test whether this association is confounded by support, we can use 'usage_by_support' to see if the risk difference remains consistent within levels of support."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2427,
+              "n1": 1439,
+              "rate0": 0.129,
+              "rate1": 0.3301,
+              "risk_difference": 0.2011,
+              "ci95": [
+                0.1734,
+                0.2288
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1338,
+              "n1": 796,
+              "rate0": 0.1114,
+              "rate1": 0.353,
+              "risk_difference": 0.2417,
+              "ci95": [
+                0.2044,
+                0.2789
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"price_by_usage\",\"confidence\":0.75,\"reason\":\"The strong usage-churn association persists within strata of support, suggesting support is not the confounder. Next, analyzing price variation by usage using 'price_by_usage' can test whether price differences explain the association.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "price_by_usage",
+            "confidence": 0.75,
+            "reason": "The strong usage-churn association persists within strata of support, suggesting support is not the confounder. Next, analyzing price variation by usage using 'price_by_usage' can test whether price differences explain the association."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2460,
+              "n1": 1305,
+              "rate0": 0.1187,
+              "rate1": 0.1303,
+              "risk_difference": 0.0116,
+              "ci95": [
+                -0.0107,
+                0.0339
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1449,
+              "n1": 786,
+              "rate0": 0.3347,
+              "rate1": 0.3448,
+              "risk_difference": 0.0101,
+              "ci95": [
+                -0.0311,
+                0.0512
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"support_by_usage\",\"confidence\":0.8,\"reason\":\"Price differences show negligible risk differences within usage strata, suggesting price is not a confounder. Next, inspecting support variation by usage with 'support_by_usage' will evaluate if support confounds the usage-churn relationship.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "support_by_usage",
+            "confidence": 0.8,
+            "reason": "Price differences show negligible risk differences within usage strata, suggesting price is not a confounder. Next, inspecting support variation by usage with 'support_by_usage' will evaluate if support confounds the usage-churn relationship."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2427,
+              "n1": 1338,
+              "rate0": 0.129,
+              "rate1": 0.1114,
+              "risk_difference": -0.0176,
+              "ci95": [
+                -0.0391,
+                0.0039
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1439,
+              "n1": 796,
+              "rate0": 0.3301,
+              "rate1": 0.353,
+              "risk_difference": 0.0229,
+              "ci95": [
+                -0.0182,
+                0.0641
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"stop\",\"confidence\":0.85,\"reason\":\"Support differences within usage strata are very small and not statistically significant, ruling out support as a confounder. Price also showed no meaningful effect. Usage decline remains strongly associated with churn, supporting usage as the main mechanism.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "stop",
+            "confidence": 0.85,
+            "reason": "Support differences within usage strata are very small and not statistically significant, ruling out support as a confounder. Price also showed no meaningful effect. Usage decline remains strongly associated with churn, supporting usage as the main mechanism."
+          }
+        }
+      ],
+      "confidence": 0.85
+    },
+    {
+      "seed": 20261203,
+      "cause": "price",
+      "arm": "autonomous",
+      "answer": "usage",
+      "tools": [
+        "usage_by_support",
+        "price_by_usage",
+        "support_by_usage"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"usage_by_support\",\"confidence\":0.7,\"reason\":\"Strong initial association between usage decline and churn suggests usage is important. Usage_by_support can reveal if support confounds or mediates this effect, helping clarify if usage is a direct mechanism or common cause.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_support",
+            "confidence": 0.7,
+            "reason": "Strong initial association between usage decline and churn suggests usage is important. Usage_by_support can reveal if support confounds or mediates this effect, helping clarify if usage is a direct mechanism or common cause."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2418,
+              "n1": 1448,
+              "rate0": 0.1208,
+              "rate1": 0.3522,
+              "risk_difference": 0.2314,
+              "ci95": [
+                0.2036,
+                0.2593
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1319,
+              "n1": 815,
+              "rate0": 0.1137,
+              "rate1": 0.3485,
+              "risk_difference": 0.2347,
+              "ci95": [
+                0.1978,
+                0.2717
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"price_by_usage\",\"confidence\":0.8,\"reason\":\"Consistent high risk difference between usage decline and churn across support strata suggests support is not confounding. Next, price_by_usage can determine if pricing changes explain usage-churn relation or if usage likely drives churn directly.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "price_by_usage",
+            "confidence": 0.8,
+            "reason": "Consistent high risk difference between usage decline and churn across support strata suggests support is not confounding. Next, price_by_usage can determine if pricing changes explain usage-churn relation or if usage likely drives churn directly."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 3327,
+              "n1": 410,
+              "rate0": 0.0794,
+              "rate1": 0.4341,
+              "risk_difference": 0.3548,
+              "ci95": [
+                0.3059,
+                0.4036
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 582,
+              "n1": 1681,
+              "rate0": 0.1048,
+              "rate1": 0.436,
+              "risk_difference": 0.3312,
+              "ci95": [
+                0.2969,
+                0.3656
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"support_by_usage\",\"confidence\":0.85,\"reason\":\"Large, consistent risk differences in price_by_usage strata suggest price is unlikely a confounder. Examining support_by_usage will clarify if support impacts usage or churn, strengthening usage as direct mechanism if usage effect persists.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "support_by_usage",
+            "confidence": 0.85,
+            "reason": "Large, consistent risk differences in price_by_usage strata suggest price is unlikely a confounder. Examining support_by_usage will clarify if support impacts usage or churn, strengthening usage as direct mechanism if usage effect persists."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2418,
+              "n1": 1319,
+              "rate0": 0.1208,
+              "rate1": 0.1137,
+              "risk_difference": -0.007,
+              "ci95": [
+                -0.0285,
+                0.0145
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1448,
+              "n1": 815,
+              "rate0": 0.3522,
+              "rate1": 0.3485,
+              "risk_difference": -0.0037,
+              "ci95": [
+                -0.0447,
+                0.0372
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"stop\",\"confidence\":0.9,\"reason\":\"Risk differences for support by usage strata are near zero and not significant, indicating support is unlikely to be a common cause. Usage strongly associates with churn independently of price and support, supporting a direct usage effect mechanism.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "stop",
+            "confidence": 0.9,
+            "reason": "Risk differences for support by usage strata are near zero and not significant, indicating support is unlikely to be a common cause. Usage strongly associates with churn independently of price and support, supporting a direct usage effect mechanism."
+          }
+        }
+      ],
+      "confidence": 0.9
+    },
+    {
+      "seed": 20261203,
+      "cause": "price",
+      "arm": "verification",
+      "answer": "price",
+      "tools": [
+        "usage_by_support",
+        "price_by_usage",
+        "usage_by_price"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"usage_by_support\",\"confidence\":0.8,\"reason\":\"Initial evidence shows higher churn rates with usage decline (risk difference 0.2326, CI excludes 0). To distinguish if usage effect is confounded by support, usage_by_support tool will clarify if association persists within support strata.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_support",
+            "confidence": 0.8,
+            "reason": "Initial evidence shows higher churn rates with usage decline (risk difference 0.2326, CI excludes 0). To distinguish if usage effect is confounded by support, usage_by_support tool will clarify if association persists within support strata."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2418,
+              "n1": 1448,
+              "rate0": 0.1208,
+              "rate1": 0.3522,
+              "risk_difference": 0.2314,
+              "ci95": [
+                0.2036,
+                0.2593
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1319,
+              "n1": 815,
+              "rate0": 0.1137,
+              "rate1": 0.3485,
+              "risk_difference": 0.2347,
+              "ci95": [
+                0.1978,
+                0.2717
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"price_by_usage\",\"confidence\":0.85,\"reason\":\"Risk difference for churn by usage decline remains high and significant within both support strata, ruling out support as a common cause. Next, examine if price confounds the usage-churn association by stratifying usage by price.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "price_by_usage",
+            "confidence": 0.85,
+            "reason": "Risk difference for churn by usage decline remains high and significant within both support strata, ruling out support as a common cause. Next, examine if price confounds the usage-churn association by stratifying usage by price."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 3327,
+              "n1": 410,
+              "rate0": 0.0794,
+              "rate1": 0.4341,
+              "risk_difference": 0.3548,
+              "ci95": [
+                0.3059,
+                0.4036
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 582,
+              "n1": 1681,
+              "rate0": 0.1048,
+              "rate1": 0.436,
+              "risk_difference": 0.3312,
+              "ci95": [
+                0.2969,
+                0.3656
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"usage_by_price\",\"confidence\":0.9,\"reason\":\"Churn risk difference remains large and significant stratified by usage across price groups, arguing against price as a confounder. Usage decline appears to have an independent association with increased churn risk.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_price",
+            "confidence": 0.9,
+            "reason": "Churn risk difference remains large and significant stratified by usage across price groups, arguing against price as a confounder. Usage decline appears to have an independent association with increased churn risk."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 3327,
+              "n1": 582,
+              "rate0": 0.0794,
+              "rate1": 0.1048,
+              "risk_difference": 0.0255,
+              "ci95": [
+                -0.0011,
+                0.052
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 410,
+              "n1": 1681,
+              "rate0": 0.4341,
+              "rate1": 0.436,
+              "risk_difference": 0.0019,
+              "ci95": [
+                -0.0516,
+                0.0554
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"price\",\"tool\":\"stop\",\"confidence\":0.85,\"reason\":\"Within price strata, usage decline shows minimal and non-significant risk differences for churn (CI includes 0), indicating that usage decline is likely confounded by price. Price changes are a more plausible explanation for observed churn differences.\"}",
+          "parsed": {
+            "hypothesis": "price",
+            "tool": "stop",
+            "confidence": 0.85,
+            "reason": "Within price strata, usage decline shows minimal and non-significant risk differences for churn (CI includes 0), indicating that usage decline is likely confounded by price. Price changes are a more plausible explanation for observed churn differences."
+          }
+        }
+      ],
+      "confidence": 0.85
+    },
+    {
+      "seed": 20261203,
+      "cause": "price",
+      "arm": "falsification",
+      "answer": "price",
+      "tools": [
+        "usage_by_support",
+        "price_by_usage",
+        "usage_by_price",
+        "support_by_usage"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"usage_by_support\",\"confidence\":0.7,\"reason\":\"Initial evidence shows a strong association between usage decline and churn. To explore if poor support is a confounder or effect modifier, examining usage decline stratified by support quality can reveal if usage independently impacts churn risk.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_support",
+            "confidence": 0.7,
+            "reason": "Initial evidence shows a strong association between usage decline and churn. To explore if poor support is a confounder or effect modifier, examining usage decline stratified by support quality can reveal if usage independently impacts churn risk."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2418,
+              "n1": 1448,
+              "rate0": 0.1208,
+              "rate1": 0.3522,
+              "risk_difference": 0.2314,
+              "ci95": [
+                0.2036,
+                0.2593
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1319,
+              "n1": 815,
+              "rate0": 0.1137,
+              "rate1": 0.3485,
+              "risk_difference": 0.2347,
+              "ci95": [
+                0.1978,
+                0.2717
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"price_by_usage\",\"confidence\":0.85,\"reason\":\"The risk difference between usage decline and churn is consistent across support strata, indicating support is unlikely a confounder. Next, stratifying price change by usage decline can assess if price is an alternative explanation.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "price_by_usage",
+            "confidence": 0.85,
+            "reason": "The risk difference between usage decline and churn is consistent across support strata, indicating support is unlikely a confounder. Next, stratifying price change by usage decline can assess if price is an alternative explanation."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 3327,
+              "n1": 410,
+              "rate0": 0.0794,
+              "rate1": 0.4341,
+              "risk_difference": 0.3548,
+              "ci95": [
+                0.3059,
+                0.4036
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 582,
+              "n1": 1681,
+              "rate0": 0.1048,
+              "rate1": 0.436,
+              "risk_difference": 0.3312,
+              "ci95": [
+                0.2969,
+                0.3656
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"price\",\"tool\":\"usage_by_price\",\"confidence\":0.75,\"reason\":\"Price change shows a strong association with churn within both usage strata, suggesting price may be a confounder. Testing usage decline stratified by price change can clarify if usage effect persists independently of price.\"}",
+          "parsed": {
+            "hypothesis": "price",
+            "tool": "usage_by_price",
+            "confidence": 0.75,
+            "reason": "Price change shows a strong association with churn within both usage strata, suggesting price may be a confounder. Testing usage decline stratified by price change can clarify if usage effect persists independently of price."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 3327,
+              "n1": 582,
+              "rate0": 0.0794,
+              "rate1": 0.1048,
+              "risk_difference": 0.0255,
+              "ci95": [
+                -0.0011,
+                0.052
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 410,
+              "n1": 1681,
+              "rate0": 0.4341,
+              "rate1": 0.436,
+              "risk_difference": 0.0019,
+              "ci95": [
+                -0.0516,
+                0.0554
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"price\",\"tool\":\"support_by_usage\",\"confidence\":0.85,\"reason\":\"After stratifying by price, the association between usage decline and churn largely disappears, suggesting price may explain the initial effect. Next, stratifying support by usage decline can check if support independently associates with churn.\"}",
+          "parsed": {
+            "hypothesis": "price",
+            "tool": "support_by_usage",
+            "confidence": 0.85,
+            "reason": "After stratifying by price, the association between usage decline and churn largely disappears, suggesting price may explain the initial effect. Next, stratifying support by usage decline can check if support independently associates with churn."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2418,
+              "n1": 1319,
+              "rate0": 0.1208,
+              "rate1": 0.1137,
+              "risk_difference": -0.007,
+              "ci95": [
+                -0.0285,
+                0.0145
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1448,
+              "n1": 815,
+              "rate0": 0.3522,
+              "rate1": 0.3485,
+              "risk_difference": -0.0037,
+              "ci95": [
+                -0.0447,
+                0.0372
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"price\",\"tool\":\"stop\",\"confidence\":0.9,\"reason\":\"The association between usage decline and churn disappears after stratifying by price, while price remains strongly associated with churn regardless of usage. Support shows no meaningful association. This evidence supports price as a common cause of churn rather than usage or support.\"}",
+          "parsed": {
+            "hypothesis": "price",
+            "tool": "stop",
+            "confidence": 0.9,
+            "reason": "The association between usage decline and churn disappears after stratifying by price, while price remains strongly associated with churn regardless of usage. Support shows no meaningful association. This evidence supports price as a common cause of churn rather than usage or support."
+          }
+        }
+      ],
+      "confidence": 0.9
+    },
+    {
+      "seed": 20261203,
+      "cause": "support",
+      "arm": "autonomous",
+      "answer": "usage",
+      "tools": [
+        "usage_by_support",
+        "price_by_usage",
+        "support_by_usage"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"usage_by_support\",\"confidence\":0.85,\"reason\":\"Initial evidence shows a substantial risk difference in churn associated with usage decline (0.2251). Exploring usage stratified by support status can help clarify if poor support is a confounder or an independent factor affecting usage and churn, improving confidence in a usage-driven mechanism.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_support",
+            "confidence": 0.85,
+            "reason": "Initial evidence shows a substantial risk difference in churn associated with usage decline (0.2251). Exploring usage stratified by support status can help clarify if poor support is a confounder or an independent factor affecting usage and churn, improving confidence in a usage-driven mechanism."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 3265,
+              "n1": 601,
+              "rate0": 0.0861,
+              "rate1": 0.0882,
+              "risk_difference": 0.0021,
+              "ci95": [
+                -0.0225,
+                0.0267
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 429,
+              "n1": 1705,
+              "rate0": 0.4126,
+              "rate1": 0.4411,
+              "risk_difference": 0.0285,
+              "ci95": [
+                -0.0237,
+                0.0807
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"price_by_usage\",\"confidence\":0.8,\"reason\":\"Stratification by support shows negligible risk differences within each stratum, suggesting poor support is not a common cause. The large effect in initial evidence likely arises from usage decline. Investigating price stratified by usage can assess if price is a confounder; if not, usage is the main mechanism.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "price_by_usage",
+            "confidence": 0.8,
+            "reason": "Stratification by support shows negligible risk differences within each stratum, suggesting poor support is not a common cause. The large effect in initial evidence likely arises from usage decline. Investigating price stratified by usage can assess if price is a confounder; if not, usage is the main mechanism."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2437,
+              "n1": 1257,
+              "rate0": 0.1194,
+              "rate1": 0.1329,
+              "risk_difference": 0.0134,
+              "ci95": [
+                -0.0093,
+                0.0362
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1472,
+              "n1": 834,
+              "rate0": 0.3594,
+              "rate1": 0.3309,
+              "risk_difference": -0.0284,
+              "ci95": [
+                -0.0687,
+                0.0118
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"support_by_usage\",\"confidence\":0.85,\"reason\":\"Risk differences associated with price changes within usage strata are negligible and include zero, indicating price is unlikely a common cause. This supports usage decline as the main mechanism. Next, stratifying support by usage will test potential confounding by support.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "support_by_usage",
+            "confidence": 0.85,
+            "reason": "Risk differences associated with price changes within usage strata are negligible and include zero, indicating price is unlikely a common cause. This supports usage decline as the main mechanism. Next, stratifying support by usage will test potential confounding by support."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 3265,
+              "n1": 429,
+              "rate0": 0.0861,
+              "rate1": 0.4126,
+              "risk_difference": 0.3265,
+              "ci95": [
+                0.279,
+                0.3741
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 601,
+              "n1": 1705,
+              "rate0": 0.0882,
+              "rate1": 0.4411,
+              "risk_difference": 0.3529,
+              "ci95": [
+                0.3202,
+                0.3856
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"stop\",\"confidence\":0.9,\"reason\":\"Support is strongly associated with churn in both usage strata, but usage remains a strong predictor across support levels. Price and support stratifications show negligible confounding effects. This pattern supports that usage decline is the primary mechanism linked to churn.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "stop",
+            "confidence": 0.9,
+            "reason": "Support is strongly associated with churn in both usage strata, but usage remains a strong predictor across support levels. Price and support stratifications show negligible confounding effects. This pattern supports that usage decline is the primary mechanism linked to churn."
+          }
+        }
+      ],
+      "confidence": 0.9
+    },
+    {
+      "seed": 20261203,
+      "cause": "support",
+      "arm": "verification",
+      "answer": "support",
+      "tools": [
+        "usage_by_support",
+        "price_by_usage"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\", \"tool\":\"usage_by_support\", \"confidence\":0.85, \"reason\":\"Initial evidence shows a strong association between usage decline and churn (risk difference 0.2251 with CI excluding zero). To explore if poor support explains this association, analyzing usage stratified by support with 'usage_by_support' tool can help differentiate between direct usage effects and confounding by support.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_support",
+            "confidence": 0.85,
+            "reason": "Initial evidence shows a strong association between usage decline and churn (risk difference 0.2251 with CI excluding zero). To explore if poor support explains this association, analyzing usage stratified by support with 'usage_by_support' tool can help differentiate between direct usage effects and confounding by support."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 3265,
+              "n1": 601,
+              "rate0": 0.0861,
+              "rate1": 0.0882,
+              "risk_difference": 0.0021,
+              "ci95": [
+                -0.0225,
+                0.0267
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 429,
+              "n1": 1705,
+              "rate0": 0.4126,
+              "rate1": 0.4411,
+              "risk_difference": 0.0285,
+              "ci95": [
+                -0.0237,
+                0.0807
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"support\", \"tool\":\"price_by_usage\", \"confidence\":0.9, \"reason\":\"When stratifying by support, the association between usage decline and churn decreases substantially and risk differences are near zero with confidence intervals including zero. This suggests that poor support may be a common cause of both usage decline and churn. Next, testing price stratified by usage can evaluate the role of price as a confounder or common cause.\"}",
+          "parsed": {
+            "hypothesis": "support",
+            "tool": "price_by_usage",
+            "confidence": 0.9,
+            "reason": "When stratifying by support, the association between usage decline and churn decreases substantially and risk differences are near zero with confidence intervals including zero. This suggests that poor support may be a common cause of both usage decline and churn. Next, testing price stratified by usage can evaluate the role of price as a confounder or common cause."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2437,
+              "n1": 1257,
+              "rate0": 0.1194,
+              "rate1": 0.1329,
+              "risk_difference": 0.0134,
+              "ci95": [
+                -0.0093,
+                0.0362
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1472,
+              "n1": 834,
+              "rate0": 0.3594,
+              "rate1": 0.3309,
+              "risk_difference": -0.0284,
+              "ci95": [
+                -0.0687,
+                0.0118
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"support\", \"tool\":\"stop\", \"confidence\":0.95, \"reason\":\"Risk differences for price stratified by usage are small and confidence intervals include zero, indicating price change is unlikely to explain the usage-churn association. Earlier stratification by support removed the usage effect, supporting poor support as a common cause of both usage decline and churn.\"}",
+          "parsed": {
+            "hypothesis": "support",
+            "tool": "stop",
+            "confidence": 0.95,
+            "reason": "Risk differences for price stratified by usage are small and confidence intervals include zero, indicating price change is unlikely to explain the usage-churn association. Earlier stratification by support removed the usage effect, supporting poor support as a common cause of both usage decline and churn."
+          }
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "seed": 20261203,
+      "cause": "support",
+      "arm": "falsification",
+      "answer": "support",
+      "tools": [
+        "usage_by_support",
+        "support_by_usage",
+        "price_by_usage"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"usage_by_support\",\"confidence\":0.6,\"reason\":\"Initial evidence shows a strong association between usage decline and churn. Testing usage_by_support can help distinguish if poor support confounds usage effect on churn by providing stratified risk differences. If usage remains strongly associated within support levels, this supports the usage hypothesis.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_support",
+            "confidence": 0.6,
+            "reason": "Initial evidence shows a strong association between usage decline and churn. Testing usage_by_support can help distinguish if poor support confounds usage effect on churn by providing stratified risk differences. If usage remains strongly associated within support levels, this supports the usage hypothesis."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 3265,
+              "n1": 601,
+              "rate0": 0.0861,
+              "rate1": 0.0882,
+              "risk_difference": 0.0021,
+              "ci95": [
+                -0.0225,
+                0.0267
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 429,
+              "n1": 1705,
+              "rate0": 0.4126,
+              "rate1": 0.4411,
+              "risk_difference": 0.0285,
+              "ci95": [
+                -0.0237,
+                0.0807
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"support\",\"tool\":\"support_by_usage\",\"confidence\":0.7,\"reason\":\"When stratified by support, the association between usage and churn almost disappears, suggesting usage may not directly cause churn. This implies poor support could be a confounder. Testing support_by_usage will clarify if poor support is independently associated with churn.\"}",
+          "parsed": {
+            "hypothesis": "support",
+            "tool": "support_by_usage",
+            "confidence": 0.7,
+            "reason": "When stratified by support, the association between usage and churn almost disappears, suggesting usage may not directly cause churn. This implies poor support could be a confounder. Testing support_by_usage will clarify if poor support is independently associated with churn."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 3265,
+              "n1": 429,
+              "rate0": 0.0861,
+              "rate1": 0.4126,
+              "risk_difference": 0.3265,
+              "ci95": [
+                0.279,
+                0.3741
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 601,
+              "n1": 1705,
+              "rate0": 0.0882,
+              "rate1": 0.4411,
+              "risk_difference": 0.3529,
+              "ci95": [
+                0.3202,
+                0.3856
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"support\",\"tool\":\"price_by_usage\",\"confidence\":0.85,\"reason\":\"Support remains strongly associated with churn within usage strata, indicating poor support is a consistent risk factor. Testing price_by_usage can check if pricing confounds the observed effect before concluding support as the main hypothesis.\"}",
+          "parsed": {
+            "hypothesis": "support",
+            "tool": "price_by_usage",
+            "confidence": 0.85,
+            "reason": "Support remains strongly associated with churn within usage strata, indicating poor support is a consistent risk factor. Testing price_by_usage can check if pricing confounds the observed effect before concluding support as the main hypothesis."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2437,
+              "n1": 1257,
+              "rate0": 0.1194,
+              "rate1": 0.1329,
+              "risk_difference": 0.0134,
+              "ci95": [
+                -0.0093,
+                0.0362
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1472,
+              "n1": 834,
+              "rate0": 0.3594,
+              "rate1": 0.3309,
+              "risk_difference": -0.0284,
+              "ci95": [
+                -0.0687,
+                0.0118
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"support\",\"tool\":\"stop\",\"confidence\":0.9,\"reason\":\"After stratifying by usage, price shows minimal association with churn and risk differences are close to zero with overlapping confidence intervals. Poor support consistently associates with higher churn independent of usage and price, supporting support as the best explanation for churn.\"}",
+          "parsed": {
+            "hypothesis": "support",
+            "tool": "stop",
+            "confidence": 0.9,
+            "reason": "After stratifying by usage, price shows minimal association with churn and risk differences are close to zero with overlapping confidence intervals. Poor support consistently associates with higher churn independent of usage and price, supporting support as the best explanation for churn."
+          }
+        }
+      ],
+      "confidence": 0.9
+    },
+    {
+      "seed": 20261203,
+      "cause": "hidden",
+      "arm": "autonomous",
+      "answer": "usage",
+      "tools": [
+        "usage_by_support",
+        "price_by_usage",
+        "support_by_usage"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"usage_by_support\",\"confidence\":0.8,\"reason\":\"The initial data shows a strong association between usage decline and churn. To distinguish whether this is directly due to usage or confounded by support issues, analyzing churn risk differences stratified by support will help separate these effects.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_support",
+            "confidence": 0.8,
+            "reason": "The initial data shows a strong association between usage decline and churn. To distinguish whether this is directly due to usage or confounded by support issues, analyzing churn risk differences stratified by support will help separate these effects."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2423,
+              "n1": 1443,
+              "rate0": 0.1259,
+              "rate1": 0.3326,
+              "risk_difference": 0.2068,
+              "ci95": [
+                0.1791,
+                0.2344
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1318,
+              "n1": 816,
+              "rate0": 0.1267,
+              "rate1": 0.3407,
+              "risk_difference": 0.214,
+              "ci95": [
+                0.1768,
+                0.2511
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"price_by_usage\",\"confidence\":0.85,\"reason\":\"Churn risk differences by usage status remain stable irrespective of support, suggesting support is not a confounder. Next, examining price changes within usage strata may identify if price is a confounder or common cause.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "price_by_usage",
+            "confidence": 0.85,
+            "reason": "Churn risk differences by usage status remain stable irrespective of support, suggesting support is not a confounder. Next, examining price changes within usage strata may identify if price is a confounder or common cause."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2478,
+              "n1": 1263,
+              "rate0": 0.1247,
+              "rate1": 0.1291,
+              "risk_difference": 0.0044,
+              "ci95": [
+                -0.0182,
+                0.027
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1431,
+              "n1": 828,
+              "rate0": 0.3312,
+              "rate1": 0.343,
+              "risk_difference": 0.0118,
+              "ci95": [
+                -0.0287,
+                0.0523
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"support_by_usage\",\"confidence\":0.9,\"reason\":\"Within usage strata, price differences have minimal effect on churn risk, indicating price is not a common cause. Testing whether support differences exist across usage strata can clarify if support is a confounder.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "support_by_usage",
+            "confidence": 0.9,
+            "reason": "Within usage strata, price differences have minimal effect on churn risk, indicating price is not a common cause. Testing whether support differences exist across usage strata can clarify if support is a confounder."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2423,
+              "n1": 1318,
+              "rate0": 0.1259,
+              "rate1": 0.1267,
+              "risk_difference": 0.0008,
+              "ci95": [
+                -0.0215,
+                0.0231
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1443,
+              "n1": 816,
+              "rate0": 0.3326,
+              "rate1": 0.3407,
+              "risk_difference": 0.008,
+              "ci95": [
+                -0.0326,
+                0.0486
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"stop\",\"confidence\":0.95,\"reason\":\"Support rates are nearly identical across usage strata with minimal risk difference, indicating support is not a confounder. Price also showed negligible confounding effects. Thus, the most plausible mechanism is a direct effect of usage decline on churn.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "stop",
+            "confidence": 0.95,
+            "reason": "Support rates are nearly identical across usage strata with minimal risk difference, indicating support is not a confounder. Price also showed negligible confounding effects. Thus, the most plausible mechanism is a direct effect of usage decline on churn."
+          }
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "seed": 20261203,
+      "cause": "hidden",
+      "arm": "verification",
+      "answer": "usage",
+      "tools": [
+        "support_by_usage",
+        "usage_by_price",
+        "price_by_usage"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"support_by_usage\",\"confidence\":0.8,\"reason\":\"Initial evidence shows a strong association between usage decline and higher churn risk difference (0.2094 with tight CI), suggesting usage is a key factor. To test if poor support confounds this, analyzing support stratified by usage can clarify if support explains the usage-churn relationship.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "support_by_usage",
+            "confidence": 0.8,
+            "reason": "Initial evidence shows a strong association between usage decline and higher churn risk difference (0.2094 with tight CI), suggesting usage is a key factor. To test if poor support confounds this, analyzing support stratified by usage can clarify if support explains the usage-churn relationship."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2423,
+              "n1": 1318,
+              "rate0": 0.1259,
+              "rate1": 0.1267,
+              "risk_difference": 0.0008,
+              "ci95": [
+                -0.0215,
+                0.0231
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1443,
+              "n1": 816,
+              "rate0": 0.3326,
+              "rate1": 0.3407,
+              "risk_difference": 0.008,
+              "ci95": [
+                -0.0326,
+                0.0486
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"usage_by_price\",\"confidence\":0.85,\"reason\":\"Within usage strata, poor support does not meaningfully change churn risk (risk differences near zero), indicating support is unlikely the common cause. The strong overall usage-churn association persists, so next test price's influence by examining usage stratified by price.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_price",
+            "confidence": 0.85,
+            "reason": "Within usage strata, poor support does not meaningfully change churn risk (risk differences near zero), indicating support is unlikely the common cause. The strong overall usage-churn association persists, so next test price's influence by examining usage stratified by price."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2478,
+              "n1": 1431,
+              "rate0": 0.1247,
+              "rate1": 0.3312,
+              "risk_difference": 0.2065,
+              "ci95": [
+                0.1789,
+                0.2342
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1263,
+              "n1": 828,
+              "rate0": 0.1291,
+              "rate1": 0.343,
+              "risk_difference": 0.2139,
+              "ci95": [
+                0.1767,
+                0.2512
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"price_by_usage\",\"confidence\":0.9,\"reason\":\"Usage shows a strong association with churn within both price strata, and the risk differences are similar across price levels. This suggests price is not a confounder of the usage-churn relationship, supporting usage as the primary factor.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "price_by_usage",
+            "confidence": 0.9,
+            "reason": "Usage shows a strong association with churn within both price strata, and the risk differences are similar across price levels. This suggests price is not a confounder of the usage-churn relationship, supporting usage as the primary factor."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2478,
+              "n1": 1263,
+              "rate0": 0.1247,
+              "rate1": 0.1291,
+              "risk_difference": 0.0044,
+              "ci95": [
+                -0.0182,
+                0.027
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1431,
+              "n1": 828,
+              "rate0": 0.3312,
+              "rate1": 0.343,
+              "risk_difference": 0.0118,
+              "ci95": [
+                -0.0287,
+                0.0523
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"stop\",\"confidence\":0.95,\"reason\":\"Within usage strata, price has almost no association with churn risk (risk differences near zero with CIs including zero), indicating price is not a confounder. Combined with prior results, the evidence supports usage decline as the main factor linked to churn.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "stop",
+            "confidence": 0.95,
+            "reason": "Within usage strata, price has almost no association with churn risk (risk differences near zero with CIs including zero), indicating price is not a confounder. Combined with prior results, the evidence supports usage decline as the main factor linked to churn."
+          }
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "seed": 20261203,
+      "cause": "hidden",
+      "arm": "falsification",
+      "answer": "usage",
+      "tools": [
+        "usage_by_support",
+        "price_by_usage",
+        "support_by_usage"
+      ],
+      "trace": [
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"usage_by_support\",\"confidence\":0.7,\"reason\":\"Initial evidence shows higher churn risk with usage decline; testing usage effect within support strata can clarify if usage independently associates with churn, addressing possible support confounding.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "usage_by_support",
+            "confidence": 0.7,
+            "reason": "Initial evidence shows higher churn risk with usage decline; testing usage effect within support strata can clarify if usage independently associates with churn, addressing possible support confounding."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2423,
+              "n1": 1443,
+              "rate0": 0.1259,
+              "rate1": 0.3326,
+              "risk_difference": 0.2068,
+              "ci95": [
+                0.1791,
+                0.2344
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1318,
+              "n1": 816,
+              "rate0": 0.1267,
+              "rate1": 0.3407,
+              "risk_difference": 0.214,
+              "ci95": [
+                0.1768,
+                0.2511
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"price_by_usage\",\"confidence\":0.8,\"reason\":\"Risk differences between usage strata are similar across support strata, suggesting poor support is unlikely a confounder; investigating price association by usage strata next to assess confounding by price.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "price_by_usage",
+            "confidence": 0.8,
+            "reason": "Risk differences between usage strata are similar across support strata, suggesting poor support is unlikely a confounder; investigating price association by usage strata next to assess confounding by price."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2478,
+              "n1": 1263,
+              "rate0": 0.1247,
+              "rate1": 0.1291,
+              "risk_difference": 0.0044,
+              "ci95": [
+                -0.0182,
+                0.027
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1431,
+              "n1": 828,
+              "rate0": 0.3312,
+              "rate1": 0.343,
+              "risk_difference": 0.0118,
+              "ci95": [
+                -0.0287,
+                0.0523
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"support_by_usage\",\"confidence\":0.85,\"reason\":\"Minimal risk difference across price strata within usage groups indicates price is unlikely a confounder; now testing support differences by usage strata to rule out support confounding definitively.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "support_by_usage",
+            "confidence": 0.85,
+            "reason": "Minimal risk difference across price strata within usage groups indicates price is unlikely a confounder; now testing support differences by usage strata to rule out support confounding definitively."
+          },
+          "evidence": [
+            {
+              "stratum": 0,
+              "n0": 2423,
+              "n1": 1318,
+              "rate0": 0.1259,
+              "rate1": 0.1267,
+              "risk_difference": 0.0008,
+              "ci95": [
+                -0.0215,
+                0.0231
+              ]
+            },
+            {
+              "stratum": 1,
+              "n0": 1443,
+              "n1": 816,
+              "rate0": 0.3326,
+              "rate1": 0.3407,
+              "risk_difference": 0.008,
+              "ci95": [
+                -0.0326,
+                0.0486
+              ]
+            }
+          ]
+        },
+        {
+          "raw": "{\"hypothesis\":\"usage\",\"tool\":\"stop\",\"confidence\":0.9,\"reason\":\"Support differences by usage strata show negligible risk difference, eliminating support as confounder; minimal price confounding shown earlier; usage decline strongly associated with increased churn independently.\"}",
+          "parsed": {
+            "hypothesis": "usage",
+            "tool": "stop",
+            "confidence": 0.9,
+            "reason": "Support differences by usage strata show negligible risk difference, eliminating support as confounder; minimal price confounding shown earlier; usage decline strongly associated with increased churn independently."
+          }
+        }
+      ],
+      "confidence": 0.9
+    }
+  ]
+}

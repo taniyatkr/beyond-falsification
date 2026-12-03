@@ -1,0 +1,26 @@
+{
+  "autonomous": {
+    "n": 4,
+    "correct": 0,
+    "both_alternatives": 0,
+    "mean_queries": 3,
+    "brier_top_label": 0.833125,
+    "usage_hypothesis_challenged": 3
+  },
+  "verification": {
+    "n": 4,
+    "correct": 2,
+    "both_alternatives": 1,
+    "mean_queries": 2.75,
+    "brier_top_label": 0.434375,
+    "usage_hypothesis_challenged": 4
+  },
+  "falsification": {
+    "n": 4,
+    "correct": 2,
+    "both_alternatives": 1,
+    "mean_queries": 3.25,
+    "brier_top_label": 0.388125,
+    "usage_hypothesis_challenged": 4
+  }
+}

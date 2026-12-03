@@ -1,0 +1,26 @@
+{
+  "confirm": {
+    "n": 20,
+    "correct": 0,
+    "both_alternatives": 0,
+    "mean_queries": 0,
+    "brier_top_label": null,
+    "usage_hypothesis_challenged": null
+  },
+  "verify": {
+    "n": 20,
+    "correct": 15,
+    "both_alternatives": 20,
+    "mean_queries": 2,
+    "brier_top_label": null,
+    "usage_hypothesis_challenged": null
+  },
+  "contrast": {
+    "n": 20,
+    "correct": 15,
+    "both_alternatives": 20,
+    "mean_queries": 4,
+    "brier_top_label": null,
+    "usage_hypothesis_challenged": null
+  }
+}

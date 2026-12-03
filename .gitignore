@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credentials
+.env
+.env.*
+*.pem
+
+# Virtual environments
+venv/
+.venv/
+
+# macOS files
+.DS_Store
+
+# Editor files
+.vscode/
+.idea/

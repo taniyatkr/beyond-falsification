@@ -7,7 +7,7 @@ Independent research by Taniya Thakkar (2026).
 
 ## Research Report
 
-**[Beyond Falsification: Evaluating Investigative Reasoning in AI Agents (PDF)](./Beyond_Falsification.pdf)**
+**[Beyond Falsification: Evaluating Investigative Reasoning in AI Agents (PDF)](./Beyond_Falsification_Taniya%20.pdf)**
 
 The full research report presents the experimental design,
 methodology, evaluation framework, findings, and limitations
@@ -34,7 +34,7 @@ Neither instructed strategy outperformed the other in accuracy. None of the six 
 
 ## Files
 
-- [`Beyond_Falsification.pdf`](./Beyond_Falsification.pdf): Full independent research report, including methodology, findings, evaluation framework and limitations.
+- - [`Beyond_Falsification_Taniya .pdf`](./Beyond_Falsification_Taniya%20.pdf): Full independent research report, including methodology, findings, evaluation framework and limitations.
 - `pilot.py`: Simulator, evidence tools, reference policies and live evaluation loop.
 - `test_pilot.py`: Implementation checks.
 - `data_*.csv`: First-seed synthetic datasets.
